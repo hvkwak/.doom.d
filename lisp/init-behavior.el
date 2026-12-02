@@ -17,16 +17,7 @@
       (evil-set-jump)))
   ;; Fires once right before the real jump commits, not on every live-preview
   ;; candidate, so it won't spam the jump list.
-  (add-hook 'consult-before-jump-hook #'my/consult-push-evil-jump)
-
-  ;; Older Consult builds lack `consult-before-jump-hook'; advise the
-  ;; low-level jump functions instead so the jump still gets recorded.
-  (dolist (fn '(consult--jump consult--goto-location))
-    (when (fboundp fn)
-      (advice-add fn :around
-                  (lambda (orig &rest args)
-                    (my/consult-push-evil-jump)
-                    (apply orig args))))))
+  (add-hook 'consult-before-jump-hook #'my/consult-push-evil-jump))
 
 ;; Reusable advice: record an Evil jump before a motion command, but only
 ;; when called interactively, so internal/programmatic calls don't pollute

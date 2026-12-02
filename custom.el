@@ -18,24 +18,3 @@
      "5244ba0273a952a536e07abaad1fdf7c90d7ebb3647f36269c23bfd1cf20b0b8"
      "5c7720c63b729140ed88cf35413f36c728ab7c70f8cd8422d9ee1cedeb618de5"
      "166a2faa9dc5b5b3359f7a31a09127ebf7a7926562710367086fcc8fc72145da" default)))
-(custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(centaur-tabs-selected ((t (:background "#eaeef2" :foreground "#0f66c8" :weight bold))))
- '(centaur-tabs-selected-modified ((t (:background "#eaeef2" :foreground "#0f66c8" :weight bold))))
- '(centaur-tabs-unselected ((t (:background "#eaeef2" :foreground "#888888"))))
- '(centaur-tabs-unselected-modified ((t (:background "#eaeef2" :foreground "#888888"))))
- '(doom-modeline-buffer-modified ((t (:foreground "#666666" :weight bold))))
- '(doom-modeline-buffer-path ((t (:foreground "#00aa00" :weight bold))))
- '(doom-modeline-project-dir ((t (:foreground "#0000aa" :weight bold))))
- '(doom-modeline-warning ((t (:foreground "#aa0000" :weight bold))))
- '(font-lock-string-face ((t (:foreground "#00AA00"))))
- '(header-line ((t (:foreground "#383a42" :weight bold))))
- '(hl-line ((t (:background "#e2e6ec" :underline nil))))
- '(lsp-face-highlight-read ((t (:inherit nil :background "dark sea green" :underline nil :weight bold))))
- '(lsp-face-highlight-textual ((t (:inherit nil :background "dark sea green" :underline nil :weight bold))))
- '(lsp-face-highlight-write ((t (:inherit nil :background "dark sea green" :underline nil :weight bold))))
- '(region ((t (:background "#4671d5" :foreground "#ffffff"))))
- '(show-paren-match ((t (:foreground "#e45649" :background "#f0f0f0" :weight bold)))))

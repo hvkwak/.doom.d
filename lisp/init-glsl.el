@@ -2,11 +2,12 @@
 ;;; Commentary:
 ;;; Code:
 
-(after! glsl-mode
+;; GLSL extensions. Must be registered *before* glsl-mode loads, otherwise
+;; opening e.g. a .comp file never triggers glsl-mode in the first place.
+(dolist (ext '("\\.vert\\'" "\\.frag\\'" "\\.geom\\'" "\\.comp\\'"))
+  (add-to-list 'auto-mode-alist (cons ext 'glsl-mode)))
 
-  ;; GLSL extensions
-  (dolist (ext '("\\.vert\\'" "\\.frag\\'" "\\.geom\\'" "\\.comp\\'"))
-    (add-to-list 'auto-mode-alist (cons ext 'glsl-mode)))
+(after! glsl-mode
 
   ;; enable flycheck
   (flycheck-define-checker glsl-glslang

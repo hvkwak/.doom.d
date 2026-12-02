@@ -36,7 +36,7 @@
   ;; this works good with professional
   '(doom-modeline-buffer-modified ((t (:foreground "#666666" :weight bold))))
   '(doom-modeline-buffer-path ((t (:foreground "#00aa00" :weight bold))))
-  '(doom-modeline-project-dir ((t (:foreground "#57b2ec" :weight bold))))
+  '(doom-modeline-project-dir ((t (:foreground "#0000aa" :weight bold))))
   '(doom-modeline-warning ((t (:foreground "#aa0000" :weight bold))))
   '(show-paren-match ((t (:foreground "#e45649" :background "#f0f0f0" :weight bold))))
   '(font-lock-string-face ((t (:foreground "#00AA00")))) ;; changes colors of string
@@ -71,13 +71,12 @@
 ;;; LSP UI Customization
 ;; Symbol highlighting faces (when cursor is on a symbol)
 (after! lsp-mode
-  (set-face-attribute 'lsp-face-highlight-textual nil
-                      :background "darkseagreen2" :foreground "#000000" :weight 'bold)
-  (set-face-attribute 'lsp-face-highlight-read nil
-                      :background "darkseagreen2" :foreground "#000000" :weight 'bold)
-  (set-face-attribute 'lsp-face-highlight-write nil
-                      :background "darkseagreen2" :foreground "#000000" :weight 'bold)
-  )
+  (dolist (face '(lsp-face-highlight-textual
+                  lsp-face-highlight-read
+                  lsp-face-highlight-write))
+    (set-face-attribute face nil
+                        :inherit nil :background "darkseagreen3"
+                        :foreground 'unspecified :underline nil :weight 'bold)))
 
 ;;; Which-Key UI
 (after! which-key

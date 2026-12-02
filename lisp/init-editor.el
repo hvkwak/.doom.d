@@ -13,11 +13,15 @@
   (local-set-key (kbd "<tab>") 'c-indent-line-or-region)
   )
 
-(add-hook 'prog-mode-hook 'my-indent-setup)
-(add-hook 'text-mode-hook 'my-indent-setup)
+;; cc-mode buffers only (C, C++, CUDA, OpenCL, GLSL, ...).
+;; `c-indent-line-or-region' uses cc-mode's indentation engine, so binding it
+;; in every prog/text buffer broke TAB in elisp, python, org, markdown, etc.
+(add-hook 'c-mode-common-hook #'my-indent-setup)
 
 ;;; Tab & Indentation
-(setq tab-width 4)
+;; `tab-width' is buffer-local, so plain `setq' only changed the buffer that
+;; happened to be current at startup.
+(setq-default tab-width 4)
 
 (after! cc-mode
   ;; (c-set-offset 'enum-intro 4) ;; not a valid syntactic symbol
